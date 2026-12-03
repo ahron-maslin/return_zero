@@ -1,5 +1,5 @@
 const zero = require('./index')
 
-test("Testing if module returns zero...", () => {
-      expect(zero() === 0);
+test("returns zero", () => {
+  expect(zero()).toBe(0);
 });

@@ -1,0 +1,17 @@
+# How apo releases return_zero. `apo release check` shows what the next release would do.
+# The tests run in a scratch checkout with no node_modules, so they install first.
+test = "npm ci --no-audit --no-fund && npm test"
+
+# package-lock.json keeps its own copy of the version; npm ci and npm publish don't read it.
+[version]
+files = [
+  { path = "package.json", pattern = '"version": "{version}"' },
+]
+
+# Published from here after the push, with npm's browser sign-in: the release page shows
+# the link to confirm with your security key. npm-publish.yml only runs for a GitHub
+# release, so pushing the tag doesn't publish it a second time.
+[[targets]]
+kind = "npm"
+package = "return_zero"
+publish = "local"
